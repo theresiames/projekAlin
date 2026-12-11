@@ -11,7 +11,7 @@
 <div class="wrap"><div class="shell">
 <nav>
  <div class="logo"><i>▦</i>Reduksi Matriks</div>
- <div class="links"><a href="#beranda" data-v="beranda">Beranda</a><a href="#panduan" data-v="panduan">Panduan</a><a href="#tentang" data-v="tentang">Tentang</a>
+ <div class="links"><a href="#beranda" data-v="beranda">Beranda</a><a href="#materi" data-v="materi">Materi</a><a href="#panduan" data-v="panduan">Panduan</a><a href="#tentang" data-v="tentang">Tentang</a>
  <button class="theme" id="theme" aria-label="Ganti tema">☀ ☾</button></div>
 </nav>
 
@@ -20,7 +20,35 @@
   <div class="float l">1 0 2<br>0 1 0<br>0 0 1</div><div class="float r">R → R − kR</div>
   <h1>Reduksi Matriks<br>dengan OBE</h1>
   <p>Ubah matriks ke bentuk eselon<br>dengan <mark>Operasi Baris Elementer!</mark></p>
-  <button class="btn" onclick="location.hash='panduan'">▶ Mulai sekarang</button>
+  <button class="btn" onclick="location.hash='panduan'">▶ Mulai sekarang</button> <button class="ghost" style="margin-left:10px;font-size:16px;padding:14px 26px" onclick="location.hash='materi'">Pelajari materi</button>
+ </div>
+</section>
+
+<section class="view" id="v-materi">
+ <div class="materi">
+  <h2 class="mt">Materi singkat: OBE</h2>
+  <p>Operasi Baris Elementer (OBE) adalah tiga jenis langkah yang boleh dilakukan pada baris sebuah matriks tanpa mengubah solusi sistem persamaan linearnya. Dengan OBE, matriks diubah ke bentuk yang lebih sederhana.</p>
+  <div class="mcards">
+   <div class="mc c1"><b>1. Tukar baris</b><code>R<sub>i</sub> ↔ R<sub>j</sub></code><p>Dua baris saling bertukar tempat.</p></div>
+   <div class="mc c2"><b>2. Kalikan baris</b><code>R<sub>i</sub> ← k·R<sub>i</sub></code><p>Satu baris dikali angka k yang tidak nol.</p></div>
+   <div class="mc c3"><b>3. Tambah kelipatan</b><code>R<sub>i</sub> ← R<sub>i</sub> + k·R<sub>j</sub></code><p>Baris i ditambah k kali baris j.</p></div>
+  </div>
+  <h3 class="ms">Istilah penting</h3>
+  <div class="mini"><div class="mn"><b>Pivot</b><p>Entri tak nol pertama pada sebuah baris, yang dijadikan 1.</p></div><div class="mn"><b>Rank</b><p>Banyaknya pivot, yaitu jumlah baris tak nol pada bentuk eselon.</p></div></div>
+  <h3 class="ms">EB dan EBT</h3>
+  <p>Kedua bentuk berupa "tangga" dengan pivot yang bergeser ke kanan. EBT lebih ketat karena entri di atas pivot juga harus nol.</p>
+  <div class="tw"><table class="cmp"><tr><th>Syarat</th><th>EB</th><th>EBT</th></tr>
+   <tr><td>Baris nol berada di paling bawah</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+   <tr><td>Pivot bernilai 1</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+   <tr><td>Pivot bergeser ke kanan</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+   <tr><td>Entri di bawah pivot bernilai 0</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+   <tr><td>Entri di atas pivot bernilai 0</td><td><span class="no">–</span></td><td><span class="ck">✓</span></td></tr>
+   <tr><td>Metode</td><td>Eliminasi Gauss</td><td>Gauss-Jordan</td></tr>
+   <tr><td>Hasil untuk satu matriks</td><td>Bisa berbeda</td><td>Tunggal</td></tr></table></div>
+  <h3 class="ms">Contoh singkat</h3>
+  <p>Matriks 2×2 diubah ke EB lalu EBT. Setiap kartu menunjukkan satu OBE dan hasilnya.</p>
+  <div class="ssteps"><div class="sst"><span class="sl">Awal</span><code class="sop ghosty">Matriks awal</code><span class="mat" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>4</span></span></div><div class="sst"><span class="sl">Langkah 1</span><code class="sop">R<sub>2</sub> ← R<sub>2</sub> − 3·R<sub>1</sub></code><span class="mat" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>−2</span></span></div><div class="sst"><span class="sl">Langkah 2</span><code class="sop">R<sub>2</sub> ← (−<span class="fr"><b>1</b><span>2</span></span>)·R<sub>2</sub></code><span class="mat" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>1</span></span><span class="tg">EB</span></div><div class="sst"><span class="sl">Langkah 3</span><code class="sop">R<sub>1</sub> ← R<sub>1</sub> − 2·R<sub>2</sub></code><span class="mat" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="tg">EBT</span></div></div>
+  <p style="margin-top:22px"><button class="btn" onclick="location.hash='panduan'">▶ Coba di aplikasi</button></p>
  </div>
 </section>
 
@@ -68,7 +96,6 @@
   <ul><li>Input matriks fleksibel (2–5 baris, 2–6 kolom)</li><li>Reduksi ke EB atau EBT</li><li>Pemeriksaan 4 syarat eselon</li><li>Langkah-langkah OBE yang jelas</li></ul>
  </div>
 </section>
-<footer>Matematika jadi lebih mudah ✨</footer>
 </div></div>
 
 <script src="script.js"></script>

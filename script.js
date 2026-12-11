@@ -164,7 +164,7 @@ $('#theme').onclick = () => {
 };
 function pindahHalaman() {
   const h = (location.hash || '#beranda').slice(1);
-  const v = ['beranda', 'panduan', 'tentang'].includes(h) ? h : 'beranda';
+  const v = ['beranda', 'materi', 'panduan', 'tentang'].includes(h) ? h : 'beranda';
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   document.querySelectorAll('.links a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
 }
